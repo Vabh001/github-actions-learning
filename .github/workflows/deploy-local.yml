@@ -24,4 +24,5 @@ jobs:
 
       - name: Start or restart app
         working-directory: ./sample-app
-        run: npx pm2 restart sample-app || npx pm2 start src/server.js --name sample-app
+        run: |
+          RUNNER_TRACKING_ID="" npx pm2 restart sample-app || RUNNER_TRACKING_ID="" npx pm2 start src/server.js --name sample-app
