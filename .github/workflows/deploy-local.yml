@@ -18,9 +18,10 @@ jobs:
         working-directory: ./sample-app
         run: npm ci
 
-      - name: Ensure pm2 is installed
-        run: command -v pm2 || npm install -g pm2
+      - name: Install pm2 locally
+        working-directory: ./sample-app
+        run: npm install pm2 --no-save
 
       - name: Start or restart app
         working-directory: ./sample-app
-        run: pm2 restart sample-app || pm2 start src/server.js --name sample-app
+        run: npx pm2 restart sample-app || npx pm2 start src/server.js --name sample-app
